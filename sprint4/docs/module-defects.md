@@ -3,14 +3,16 @@
 > Дзеркало звітів у трекері ([issues з міткою `module`](https://github.com/white-cod/Software-Quality-Assurance-Technologies_Stuff-Plus/issues?q=label%3Amodule)). Еталон — розділ BL SRS 1.1 (`sprint2/SRS-1.1.md`), фактичні значення — прогін Surefire від 01.11.2026 (`docs/surefire-summary.md`).  
 > Шаблон — 4.11 спринта 3; severity / priority — за 4.12 / 4.13. Тести, що фіксують дефекти, лишаються «червоними» до v2 (спринт 5: closed / reopened).
 
-| Bug ID | Вимога | Клас.метод | Тест | Severity | Priority | Автор | Рецензент |
-| :-: | :-: | :--- | :--- | :-: | :-: | :--- | :--- |
-| [BUG-013](#bug-013) | BL-10 | `LeaveCalculator.accrued(int)` | `LeaveCalculatorTest.accrualIsCappedAtYearlyMaximum` | Major | P3 | Шпилька Т. | Любочка В. |
-| [BUG-014](#bug-014) | BL-30 | `LeaveCalculator.durationDays(LocalDate, LocalDate)` | `LeaveCalculatorTest.durationCountsWorkingDaysInclusive` | Major | P3 | Мініцька А. | Любочка В. |
-| [BUG-015](#bug-015) | BL-50 | `PayrollCalculator.net(BigDecimal)` | `PayrollCalculatorTest.netDeductsBothRatesFromGross` | Major | P3 | Коломоєць О. | Любочка В. |
-| [BUG-016](#bug-016) | BL-60 | `PayrollCalculator.hourlyRate(BigDecimal)` | `PayrollCalculatorTest.hourlyRateIsRoundedHalfUp; overtimeUsesRoundedHourlyRate` | Minor | P3 | Коломоєць О. | Любочка В. |
-| [BUG-017](#bug-017) | BL-80 | `EmployeeValidator.isValidTaxId(String)` | `EmployeeValidatorTest.rejectsTaxIdThatIsNotTenDigits` | Normal | P3 | Любочка В. | Коломоєць О. |
-| [BUG-018](#bug-018) | BL-80 | `EmployeeValidator.isOldEnough(LocalDate, LocalDate)` | `EmployeeValidatorTest.ageOnHireDateCountsBirthday` | Major | P3 | Любочка В. | Коломоєць О. |
+> **Статуси оновлено після регресії спринта 5** (модуль v2, 13.11.2026; затверджено КТ 14.11.2026) — стовпець «Статус у трекері» і поле Status у звітах; хронологія — коментарі в issues, [`sprint5/regression-log.xlsx`](../../sprint5/regression-log.xlsx).
+
+| Bug ID | Вимога | Клас.метод | Тест | Severity | Priority | Автор | Рецензент | Статус у трекері |
+| :-: | :-: | :--- | :--- | :-: | :-: | :--- | :--- | :-: |
+| [BUG-013](#bug-013) | BL-10 | `LeaveCalculator.accrued(int)` | `LeaveCalculatorTest.accrualIsCappedAtYearlyMaximum` | Major | P3 | Шпилька Т. | Любочка В. | Closed (verified) |
+| [BUG-014](#bug-014) | BL-30 | `LeaveCalculator.durationDays(LocalDate, LocalDate)` | `LeaveCalculatorTest.durationCountsWorkingDaysInclusive` | Major | P3 | Мініцька А. | Любочка В. | Closed (verified) |
+| [BUG-015](#bug-015) | BL-50 | `PayrollCalculator.net(BigDecimal)` | `PayrollCalculatorTest.netDeductsBothRatesFromGross` | Major | P3 | Коломоєць О. | Любочка В. | Closed (verified) |
+| [BUG-016](#bug-016) | BL-60 | `PayrollCalculator.hourlyRate(BigDecimal)` | `PayrollCalculatorTest.hourlyRateIsRoundedHalfUp; overtimeUsesRoundedHourlyRate` | Minor | P3 | Коломоєць О. | Любочка В. | Reopened |
+| [BUG-017](#bug-017) | BL-80 | `EmployeeValidator.isValidTaxId(String)` | `EmployeeValidatorTest.rejectsTaxIdThatIsNotTenDigits` | Normal | P3 | Любочка В. | Коломоєць О. | Closed (verified) |
+| [BUG-018](#bug-018) | BL-80 | `EmployeeValidator.isOldEnough(LocalDate, LocalDate)` | `EmployeeValidatorTest.ageOnHireDateCountsBirthday` | Major | P3 | Любочка В. | Коломоєць О. | Reopened |
 
 **Підсумок:** 6 дефектів із 6 закладених (норматив для 4 осіб — ≥ 4); Major — 4, Normal — 1, Minor — 1; усі P3. Методи без дефектів: `carryOver` (BL-20), `canRequest` (BL-40), `overtimePay` (BL-70 — падає лише через BUG-016), `isValidEmail`, `isHireDateValid`, `validate` (BL-80).
 
@@ -49,7 +51,7 @@ expected: <24> but was: <26>
 ```
 
 ---
-**Reporter:** Шпилька Т.   **Date:** 02.11.2026   **Status:** New   **Reviewer:** Любочка В. (03.11.2026)
+**Reporter:** Шпилька Т.   **Date:** 02.11.2026   **Status:** New → Fixed (v2) → Closed (verified)   **Reviewer:** Любочка В. (03.11.2026)
 
 ---
 
@@ -88,7 +90,7 @@ expected: <5> but was: <4>
 ```
 
 ---
-**Reporter:** Мініцька А.   **Date:** 02.11.2026   **Status:** New   **Reviewer:** Любочка В. (03.11.2026)
+**Reporter:** Мініцька А.   **Date:** 02.11.2026   **Status:** New → Fixed (v2) → Closed (verified)   **Reviewer:** Любочка В. (03.11.2026)
 
 ---
 
@@ -127,7 +129,7 @@ expected: <7700.00> but was: <7790.00>
 ```
 
 ---
-**Reporter:** Коломоєць О.   **Date:** 02.11.2026   **Status:** New   **Reviewer:** Любочка В. (03.11.2026)
+**Reporter:** Коломоєць О.   **Date:** 02.11.2026   **Status:** New → Fixed (v2) → Closed (verified)   **Reviewer:** Любочка В. (03.11.2026)
 
 ---
 
@@ -168,7 +170,7 @@ expected: <446.43> but was: <446.40>
 ```
 
 ---
-**Reporter:** Коломоєць О.   **Date:** 02.11.2026   **Status:** New   **Reviewer:** Любочка В. (03.11.2026)
+**Reporter:** Коломоєць О.   **Date:** 02.11.2026   **Status:** New → Fixed (v2) → Reopened   **Reviewer:** Любочка В. (03.11.2026)
 
 ---
 
@@ -207,7 +209,7 @@ rejectsTaxIdThatIsNotTenDigits(String)[3] <<< FAILURE!
 ```
 
 ---
-**Reporter:** Любочка В.   **Date:** 02.11.2026   **Status:** New   **Reviewer:** Коломоєць О. (03.11.2026)
+**Reporter:** Любочка В.   **Date:** 04.11.2026   **Status:** New → Fixed (v2) → Closed (verified)   **Reviewer:** Коломоєць О. (04.11.2026)
 
 ---
 
@@ -246,6 +248,6 @@ expected: <false> but was: <true>
 ```
 
 ---
-**Reporter:** Любочка В.   **Date:** 02.11.2026   **Status:** New   **Reviewer:** Коломоєць О. (03.11.2026)
+**Reporter:** Любочка В.   **Date:** 04.11.2026   **Status:** New → Fixed (v2) → Reopened   **Reviewer:** Коломоєць О. (04.11.2026)
 
 ---
