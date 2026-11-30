@@ -39,6 +39,7 @@
 | [`traceability-matrix.xlsx`](traceability-matrix.xlsx) | «Матриця» (39 вимог × кейси × автотести × результат v2 × дефекти), «Непокриті», «За розділами» |
 | [`surefire-v1/`](surefire-v1/), [`surefire-v2/`](surefire-v2/) | звіти Surefire обох версій |
 | [`module-v2/`](module-v2/) | модуль v2 + тести спринта 4 без змін — живий запуск на захисті |
+| [`evidence/`](evidence/) | знімки проходів 12.11, перевірок 13.11 і 25.11, перевірки дефектів demo, заміри TC-026 |
 | [`defects-regression.md`](defects-regression.md) | регресійний дефект BUG-019 у форматі спринта 3 |
 | [`quality-report.docx`](quality-report.docx) / [`.pdf`](quality-report.pdf) | «Звіт про якість продукту»: титул, резюме, розділи 1–9, матриця — додаток А |
 | [`presentation.pdf`](presentation.pdf) | 10 слайдів захисту |
